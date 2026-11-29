@@ -1,0 +1,11 @@
+<article class="card" data-slug="trik-s-21-kartami">
+<span class="tag">Matematika · posloupnosti a zaokrouhlování</span>
+<h2>Trik s 21 kartami</h2>
+<p class="lead">Divák si zapamatuje jednu z 21 různých karet. Rozdáš je postupně do tří sloupců po sedmi. Divák ukáže sloupec se svou kartou. Seber sloupce tak, aby označený byl prostřední, a zachovej pořadí shora dolů. Celý postup proveď třikrát.</p>
+<div class="question">Dokážeš nyní určit přesnou pozici tajné karty, aniž bys znal její hodnotu?</div>
+<details><summary>Zobrazit řešení</summary><div class="solution">
+<p>Karta bude vždy jedenáctá. Při rozdávání po řádcích je karta z pozice \(p\) v řádku \(\lceil p/3\rceil\). Před vybraný sloupec položíme sedm karet, proto \(p'=7+\lceil p/3\rceil\).</p>
+<p>Například pro původní pozici 20: \(7+\lceil20/3\rceil=14\), potom \(7+\lceil14/3\rceil=12\) a nakonec \(7+\lceil12/3\rceil=11\). Po prvním kole jsou možné pozice 8 až 14, po druhém 10 až 12 a po třetím pouze 11. To dokazuje výsledek pro všech 21 karet.</p>
+<p>Překvapivé je, že každá odpověď zúží množinu možných pozic. Školní demonstrace: žáci pracují ve dvojicích s očíslovanými kartičkami a zapisují pozice po každém kole. Varianta: s 27 kartami a třemi sloupci po devíti skončí karta po třech kolech na pozici 14.</p>
+<p>Zdroj: <a href="https://en.wikipedia.org/wiki/Twenty-one_card_trick" target="_blank" rel="noopener">Twenty-one card trick</a>.</p>
+</div></details></article>
