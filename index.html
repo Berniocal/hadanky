@@ -15,6 +15,22 @@
 html{-webkit-text-size-adjust:100%}img,svg{max-width:100%;height:auto}p,li,.question,.note,.sources{overflow-wrap:anywhere}summary{min-height:48px;display:flex;align-items:center;touch-action:manipulation}.formula,.table-wrap{-webkit-overflow-scrolling:touch;scrollbar-width:thin}mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
 @media(max-width:640px){.wrap{width:min(100% - 16px,980px)}header{padding:24px 4px 16px}h1{font-size:clamp(1.9rem,9vw,2.55rem);line-height:1.08;letter-spacing:-.03em}header p{font-size:.98rem;line-height:1.45}main{gap:14px;padding:4px 0 32px}.card{border-radius:16px;padding:16px 14px}.tag{font-size:.78rem;margin-bottom:8px}h2{font-size:clamp(1.28rem,6.2vw,1.65rem);line-height:1.22;margin-bottom:10px}h3{font-size:1.12rem;margin-top:22px}.lead{font-size:1rem}.question{margin:16px 0;padding:13px;border-left-width:4px;border-radius:10px;font-size:1rem}details{margin-top:14px;border-radius:12px}summary{padding:13px 14px;font-size:1rem}.solution{padding:2px 12px 14px}.step{margin:12px 0;padding:12px;border-radius:11px}.step h4{font-size:.98rem}.formula{margin-left:-2px;margin-right:-2px;padding:10px 8px;border-radius:10px;text-align:left}.wow{margin-top:16px;padding:12px 13px;border-radius:10px}.table-wrap{margin-left:-2px;margin-right:-2px}table{min-width:520px;font-size:.92rem}th,td{padding:9px 10px}.note,.sources{font-size:.9rem}.sources a{word-break:break-word}footer{padding:0 4px 24px}}
 @media(max-width:380px){.wrap{width:calc(100% - 10px)}.card{padding:14px 11px;border-radius:14px}.solution{padding-left:9px;padding-right:9px}.step{padding:10px}.question{padding:11px 10px}}
+.riddle-controls{display:grid;grid-template-columns: minmax(13rem,1fr) repeat(2,minmax(0,1fr));align-items:end;gap:10px;margin:8px 0 18px}
+.riddle-view{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+.riddle-view button{flex:1;min-width:0;min-height:44px;padding:5px 10px;border:0;border-radius:8px;color:var(--text);background:transparent;font:inherit;font-weight:650;cursor:pointer}
+.riddle-view button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.riddle-view button:focus-visible,.riddle-entry>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#hadanky.riddles-compact{gap:7px}
+.riddle-entry{margin:0;border-radius:12px;background:var(--card)}
+.riddle-entry>summary{list-style:none;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;background:var(--card);color:var(--text);font-size:clamp(.96rem,3vw,1.08rem);line-height:1.28}
+.riddle-entry>summary::-webkit-details-marker{display:none}
+.riddle-entry>summary::after{content:"";flex:none;width:7px;height:7px;margin:0 3px 4px 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.riddle-entry[open]>summary{color:var(--accent);background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.riddle-entry[open]>summary::after{transform:rotate(225deg);margin:4px 3px 0 0}
+.riddle-entry>.card{border:0;border-radius:0;box-shadow:none;padding-block-start:13px}
+.riddle-entry>.card>h2{display:none}
+#hadanky [hidden]{display:none!important}
+@media(max-width:640px){.riddle-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.riddle-view{grid-column:1/-1}.riddle-entry>summary{padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -23,6 +39,6 @@ html{-webkit-text-size-adjust:100%}img,svg{max-width:100%;height:auto}p,li,.ques
 <main id="hadanky"><!-- HÁDANKY:ZAČÁTEK --><!-- HÁDANKY:KONEC --></main>
 <footer>Nové hádanky se budou postupně přidávat sem.</footer>
 </div>
-<script defer src="hadanky-loader.js?v=20261203"></script>
+<script defer src="hadanky-loader.js?v=20261203-2"></script>
 </body>
 </html>
