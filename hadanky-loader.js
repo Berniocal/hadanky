@@ -10,11 +10,35 @@
   const normalize = s => (s || '').toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const cards = new Map();
   const controls = document.createElement('div');
-  controls.setAttribute('aria-label', 'Řazení a filtrování hádanek');
-  controls.style.cssText = 'display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:8px 0 18px';
+  controls.className = 'riddle-controls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'Zobrazení, řazení a filtrování hádanek');
+  const viewButtons = document.createElement('div');
+  viewButtons.className = 'riddle-view';
+  viewButtons.setAttribute('role', 'group');
+  viewButtons.setAttribute('aria-label', 'Zobrazení');
+  let compact = true;
+  const views = [
+    {label:'Stručné', value:true}, {label:'Podrobné', value:false},
+  ].map(({label, value}) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(compact === value));
+    button.setAttribute('aria-controls', main.id);
+    button.addEventListener('click', () => {
+      if (compact === value) return;
+      compact = value;
+      for (const view of views) view.button.setAttribute('aria-pressed', String(view.value === compact));
+      update();
+    });
+    viewButtons.appendChild(button);
+    return {button, value};
+  });
+  controls.appendChild(viewButtons);
   const makeSelect = (title, items) => {
     const label = document.createElement('label');
-    label.style.cssText = 'display:flex;flex-direction:column;gap:5px;flex:1 1 190px;font-weight:650;font-size:.92rem';
+    label.style.cssText = 'display:flex;flex-direction:column;gap:5px;min-width:0;font-weight:650;font-size:.92rem';
     label.textContent = title;
     const select = document.createElement('select');
     select.setAttribute('aria-label', title);
@@ -42,7 +66,14 @@
     const label = card.querySelector('.tag')?.textContent || '';
     const tag = normalize(label);
     const primary = categories.find(([key]) => tag.includes(key))?.[1] || label || 'Ostatní';
-    cards.set(card.dataset.slug, {card, order, tag, primary});
+    const wrapper = document.createElement('details');
+    wrapper.className = 'riddle-entry';
+    const summary = document.createElement('summary');
+    const title = document.createElement('span');
+    title.textContent = card.querySelector('h2')?.textContent.trim() || 'Hádanka';
+    summary.appendChild(title);
+    wrapper.appendChild(summary);
+    cards.set(card.dataset.slug, {card, wrapper, order, tag, primary});
     return true;
   }
   [...main.querySelectorAll('article.card[data-slug]')].forEach((card, i) => addCard(card, i - 1000));
@@ -65,10 +96,20 @@
       return b.order - a.order;
     });
     let count = 0;
-    for (const [i, {card, tag}] of sorted.entries()) {
-      card.hidden = selected !== 'all' && !tag.includes(selected);
-      if (!card.hidden) count++;
-      if (main.children[i] !== card) main.insertBefore(card, main.children[i] || null);
+    main.classList.toggle('riddles-compact', compact);
+    for (const [i, {card, wrapper, tag}] of sorted.entries()) {
+      // Keep the actual card, so open solutions and typeset formulas survive view changes.
+      if (compact && card.parentElement !== wrapper) {
+        if (card.parentElement === main) card.replaceWith(wrapper);
+        wrapper.appendChild(card);
+        card.hidden = false;
+      } else if (!compact && wrapper.parentElement === main) {
+        wrapper.replaceWith(card);
+      }
+      const node = compact ? wrapper : card;
+      node.hidden = selected !== 'all' && !tag.includes(selected);
+      if (!node.hidden) count++;
+      if (main.children[i] !== node) main.insertBefore(node, main.children[i] || null);
     }
     return count;
   }
