@@ -1,65 +1,176 @@
-(async()=>{
-  const main=document.getElementById('hadanky');
-  if(!main)return;
-  try{
-    const manifest=await fetch('hadanky/manifest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('manifest');return r.json()});
-    const existing=new Set([...main.querySelectorAll('article.card[data-slug]')].map(x=>x.dataset.slug));
-    for(const file of manifest.cards){
-      const html=await fetch('hadanky/'+file,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(file);return r.text()});
-      const t=document.createElement('template');t.innerHTML=html.trim();
-      const card=t.content.querySelector('article.card[data-slug]');
-      if(card&&!existing.has(card.dataset.slug)){main.appendChild(card);existing.add(card.dataset.slug);}
+(async () => {
+  const main = document.getElementById('hadanky');
+  if (!main) return;
+
+  const categories = [
+    ['matematika', 'Matematika'], ['fyzika', 'Fyzika'], ['logika', 'Logika'],
+    ['finance', 'Finance'], ['pravdepodobnost', 'Pravděpodobnost'], ['kombinatorika', 'Kombinatorika'],
+    ['geometrie', 'Geometrie'], ['optika', 'Optika'], ['mechanika', 'Mechanika'],
+  ];
+  const normalize = s => (s || '').toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const cards = new Map();
+  const controls = document.createElement('div');
+  controls.setAttribute('aria-label', 'Řazení a filtrování hádanek');
+  controls.style.cssText = 'display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:8px 0 18px';
+  const makeSelect = (title, items) => {
+    const label = document.createElement('label');
+    label.style.cssText = 'display:flex;flex-direction:column;gap:5px;flex:1 1 190px;font-weight:650;font-size:.92rem';
+    label.textContent = title;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', title);
+    select.style.cssText = 'width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit';
+    select.replaceChildren(...items.map(([value, name]) => new Option(name, value)));
+    label.appendChild(select);
+    controls.appendChild(label);
+    return select;
+  };
+  const sort = makeSelect('Seřadit podle', [
+    ['new', 'Od nejnovější'], ['old', 'Od nejstarší'], ['topic', 'Podle tématu (A–Z)'],
+  ]);
+  const filter = makeSelect('Téma', [['all', 'Všechna témata']]);
+  const status = document.createElement('p');
+  status.className = 'note';
+  status.setAttribute('role', 'status');
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = 'Zkusit znovu';
+  retry.hidden = true;
+  main.before(controls, status, retry);
+
+  function addCard(card, order) {
+    if (!card || cards.has(card.dataset.slug)) return false;
+    const label = card.querySelector('.tag')?.textContent || '';
+    const tag = normalize(label);
+    const primary = categories.find(([key]) => tag.includes(key))?.[1] || label || 'Ostatní';
+    cards.set(card.dataset.slug, {card, order, tag, primary});
+    return true;
+  }
+  [...main.querySelectorAll('article.card[data-slug]')].forEach((card, i) => addCard(card, i - 1000));
+
+  let lastTopics = '';
+  function render() {
+    const entries = [...cards.values()];
+    const available = categories.filter(([key]) => entries.some(({tag}) => tag.includes(key)));
+    const topics = available.map(([key]) => key).join(',');
+    if (topics !== lastTopics) {
+      const current = filter.value;
+      filter.replaceChildren(new Option('Všechna témata', 'all'), ...available.map(([key, name]) => new Option(name, key)));
+      filter.value = available.some(([key]) => key === current) ? current : 'all';
+      lastTopics = topics;
     }
-    const cards=[...main.querySelectorAll('article.card[data-slug]')];
-    const categories=[
-      ['matematika','Matematika'],['fyzika','Fyzika'],['logika','Logika'],
-      ['finance','Finance'],['pravdepodobnost','Pravděpodobnost'],['kombinatorika','Kombinatorika'],
-      ['geometrie','Geometrie'],['optika','Optika'],['mechanika','Mechanika']
-    ];
-    const normalize=s=>(s||'').toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    const tags=cards.map(card=>normalize(card.querySelector('.tag')?.textContent));
-    const available=categories.filter(([key])=>tags.some(tag=>tag.includes(key)));
-    const controls=document.createElement('div');
-    controls.setAttribute('aria-label','Řazení a filtrování hádanek');
-    controls.style.cssText='display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:8px 0 18px';
-    const makeSelect=(title,items)=>{
-      const label=document.createElement('label');
-      label.style.cssText='display:flex;flex-direction:column;gap:5px;flex:1 1 190px;font-weight:650;font-size:.92rem';
-      label.textContent=title;
-      const select=document.createElement('select');
-      select.style.cssText='width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit';
-      for(const [value,name] of items){const opt=document.createElement('option');opt.value=value;opt.textContent=name;select.appendChild(opt);}
-      label.appendChild(select);controls.appendChild(label);
-      return select;
-    };
-    const sort=makeSelect('Seřadit podle',[
-      ['new','Od nejnovější'],['old','Od nejstarší'],['topic','Podle tématu (A–Z)']
-    ]);
-    const filter=makeSelect('Téma',[['all','Všechna témata'],...available]);
-    main.before(controls);
-    const order=new Map(cards.map((card,i)=>[card,i]));
-    const primary=card=>{
-      const tag=normalize(card.querySelector('.tag')?.textContent);
-      const match=categories.find(([key])=>tag.includes(key));
-      return match?match[1]:(card.querySelector('.tag')?.textContent||'Ostatní');
-    };
-    const render=()=>{
-      const selected=filter.value;
-      const sorted=[...cards].sort((a,b)=>{
-        if(sort.value==='old')return order.get(a)-order.get(b);
-        if(sort.value==='topic')return primary(a).localeCompare(primary(b),'cs')||order.get(b)-order.get(a);
-        return order.get(b)-order.get(a);
-      });
-      const fragment=document.createDocumentFragment();
-      for(const card of sorted){
-        card.hidden=selected!=='all'&&!normalize(card.querySelector('.tag')?.textContent).includes(selected);
-        fragment.appendChild(card);
+    const selected = filter.value;
+    const sorted = entries.sort((a, b) => {
+      if (sort.value === 'old') return a.order - b.order;
+      if (sort.value === 'topic') return a.primary.localeCompare(b.primary, 'cs') || b.order - a.order;
+      return b.order - a.order;
+    });
+    let count = 0;
+    for (const [i, {card, tag}] of sorted.entries()) {
+      card.hidden = selected !== 'all' && !tag.includes(selected);
+      if (!card.hidden) count++;
+      if (main.children[i] !== card) main.insertBefore(card, main.children[i] || null);
+    }
+    return count;
+  }
+
+  let manifest;
+  let loaded = 0;
+  let loading = false;
+  let failed = [];
+  let typeset = Promise.resolve();
+  let mathReady = false;
+  function queueMath(elements) {
+    if (!elements.length) return;
+    typeset = typeset.then(() => window.MathJax.typesetPromise(elements)).catch(e => {
+      console.warn('Vzorce se nepodařilo vykreslit:', e);
+    });
+  }
+  function connectMath() {
+    const ready = window.MathJax?.startup?.promise;
+    if (!ready) return;
+    ready.then(() => {
+      if (mathReady || !window.MathJax?.typesetPromise) return;
+      mathReady = true;
+      queueMath([main]);
+    }).catch(e => console.warn('MathJax se nepodařilo připravit:', e));
+  }
+  document.getElementById('hadanky-mathjax')?.addEventListener('load', connectMath);
+  connectMath();
+  function update() {
+    const visible = render();
+    if (loading) status.textContent = cards.size ? 'Načítám další hádanky…' : 'Načítám nejnovější hádanky…';
+    else if (!manifest) status.textContent = 'Seznam hádanek se nepodařilo načíst.';
+    else if (failed.length) status.textContent = `Některé hádanky se nepodařilo načíst (${loaded} z ${manifest.length}).`;
+    else if (!visible) status.textContent = 'Pro vybrané téma tu nejsou žádné hádanky.';
+    else status.textContent = '';
+    status.hidden = !status.textContent;
+    retry.hidden = loading || (!!manifest && !failed.length);
+  }
+  sort.addEventListener('change', update);
+  filter.addEventListener('change', update);
+
+  async function get(path) {
+    const timer = new AbortController();
+    const timeout = setTimeout(() => timer.abort(), 12000);
+    try {
+      const response = await fetch(path, {cache:'no-store', signal:timer.signal});
+      if (!response.ok) throw new Error(`${response.status} ${path}`);
+      return await response.text();
+    } finally { clearTimeout(timeout); }
+  }
+  async function loadCard({file, order}) {
+    const html = await get('hadanky/' + encodeURIComponent(file));
+    const template = document.createElement('template');
+    template.innerHTML = html.trim();
+    const card = template.content.querySelector('article.card[data-slug]');
+    if (!card) throw new Error('Neplatná karta: ' + file);
+    return {card, order};
+  }
+  function show(results, batch) {
+    const added = [];
+    for (const [i, result] of results.entries()) {
+      if (result.status === 'fulfilled') {
+        loaded++;
+        const {card, order} = result.value;
+        if (addCard(card, order)) added.push(card);
+      } else {
+        failed.push(batch[i]);
+        console.warn('Hádanku se nepodařilo načíst:', batch[i].file, result.reason);
       }
-      main.appendChild(fragment);
-    };
-    sort.addEventListener('change',render);
-    filter.addEventListener('change',render);
-    render();
-    if(window.MathJax?.typesetPromise) await MathJax.typesetPromise([main]);
-  }catch(e){console.error('Nepodařilo se načíst samostatné hádanky:',e);}
+    }
+    update();
+    if (mathReady) queueMath(added);
+  }
+
+  async function load() {
+    if (loading) return;
+    loading = true;
+    update();
+    try {
+      let queue;
+      if (!manifest) {
+        const {cards: list} = JSON.parse(await get('hadanky/manifest.json'));
+        if (!Array.isArray(list) || list.some(file => typeof file !== 'string')) throw new Error('Neplatný seznam hádanek');
+        manifest = list;
+        queue = list.map((file, order) => ({file, order})).reverse();
+      } else queue = failed.slice();
+      failed = [];
+
+      // The newest card is independent of the rest, so a slow older card cannot hide it.
+      const first = queue.splice(0, 1);
+      const newest = Promise.allSettled(first.map(loadCard)).then(results => show(results, first));
+      for (let i = 0; i < queue.length; i += 8) {
+        const batch = queue.slice(i, i + 8);
+        show(await Promise.allSettled(batch.map(loadCard)), batch);
+      }
+      await newest;
+    } catch (e) {
+      console.warn('Seznam hádanek se nepodařilo načíst:', e);
+    } finally {
+      loading = false;
+      update();
+    }
+  }
+  retry.addEventListener('click', load);
+  await load();
 })();
