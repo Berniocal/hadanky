@@ -1,0 +1,12 @@
+<article class="card" data-slug="tri-domy-tri-studny">
+<span class="tag">Matematika · geometrie · teorie grafů</span>
+<h2>Tři domy a tři studny</h2>
+<p class="lead">Každý ze tří domů má mít vlastní cestu ke každé ze tří studní. Cesty mohou být libovolně zakřivené, ale nesmějí se křížit, překrývat ani procházet jiným domem či studnou.</p>
+<div class="question">Lze všech devět cest nakreslit na rovný papír?</div>
+<details><summary>Zobrazit řešení</summary><div class="solution">
+<p>Ne. Síť tvoří úplný bipartitní graf \(K_{3,3}\). Má šest vrcholů a devět hran. Předpokládejme, že jej lze nakreslit bez křížení.</p>
+<p>Eulerova formule pro souvislý rovinný graf je \(V-E+F=2\), kde F zahrnuje i vnější oblast. Dosadíme: \[F=2-6+9=5.\]</p>
+<p>Každá hranice oblasti musí mít nejméně čtyři hranové výskyty: graf nemá smyčky, násobné hrany, mosty ani liché cykly, protože se domy a studny střídají. Pět oblastí tedy potřebuje nejméně \(5\cdot4=20\) hranových výskytů. Každá z devíti hran však přispívá právě dvakrát, tedy \(2\cdot9=18\). Dostáváme spor \(20>18\). Nakreslení bez křížení je nemožné.</p>
+<p>Varianta: dvěma domům lze připojit všechny tři studny bez křížení. Na ploše s vhodným tunelem lze obejít omezení roviny. Školní demonstrace: rozdej papíry se šesti body, nech žáky hledat řešení a poté společně spočítejte vrcholy, hrany a oblasti.</p>
+<p>Zdroj: <a href="https://mathworld.wolfram.com/UtilityGraph.html">Wolfram MathWorld – Utility Graph</a>.</p>
+</div></details></article>
