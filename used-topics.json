@@ -1,6 +1,6 @@
 {
   "purpose": "Persistentní seznam již použitých nebo odeslaných hádanek, aby se neopakovaly ani tehdy, když zápis do index.html selže.",
-  "last_subject": "fyzika",
+  "last_subject": "matematika",
   "topics": [
     "problém 100 vězňů a krabic",
     "mravenec na natahující se gumě",
@@ -78,6 +78,7 @@
     "Pickova věta: obsah mřížkového mnohoúhelníku z počtu vnitřních a hraničních bodů",
     "akustické rázy: dvě blízké frekvence vytvářejí periodické zesilování a zeslabování zvuku",
     "trik s 21 kartami: tři rozdělení do tří sloupců a vložení vybraného sloupce doprostřed určí jedenáctou kartu",
-    "kapilární vzlínání: voda v užší smáčivé trubičce vystoupí výše podle Jurinova zákona"
+    "kapilární vzlínání: voda v užší smáčivé trubičce vystoupí výše podle Jurinova zákona",
+    "problém tří domů a tří studní: neplanarita úplného bipartitního grafu K3,3 podle Eulerovy formule"
   ]
 }
