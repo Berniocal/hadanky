@@ -1,6 +1,6 @@
 {
   "purpose": "Persistentní seznam již použitých nebo odeslaných hádanek, aby se neopakovaly ani tehdy, když zápis do index.html selže.",
-  "last_subject": "matematika",
+  "last_subject": "fyzika",
   "topics": [
     "problém 100 vězňů a krabic",
     "mravenec na natahující se gumě",
@@ -81,6 +81,7 @@
     "kapilární vzlínání: voda v užší smáčivé trubičce vystoupí výše podle Jurinova zákona",
     "problém tří domů a tří studní: neplanarita úplného bipartitního grafu K3,3 podle Eulerovy formule",
     "Goughův–Jouleův jev: zahřátá natažená guma se při stálé zátěži zkrátí a zvedne závaží",
-    "Varignonova věta: středy stran libovolného čtyřúhelníku tvoří rovnoběžník s polovičním obsahem u konvexního čtyřúhelníku"
+    "Varignonova věta: středy stran libovolného čtyřúhelníku tvoří rovnoběžník s polovičním obsahem u konvexního čtyřúhelníku",
+    "zpívající sklenice: přidaná voda snižuje vlastní frekvenci kmitání stěn sklenice zvýšením efektivní setrvačnosti"
   ]
 }
