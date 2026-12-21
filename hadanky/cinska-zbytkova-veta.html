@@ -1,0 +1,18 @@
+<article class="card" data-slug="cinska-zbytkova-veta">
+<span class="tag">Matematika · dělitelnost, modulární aritmetika</span>
+<h2>Tři zbytky prozradí tajné číslo</h2>
+<p class="lead">Vyber si tajně celé číslo od 0 do 104. Prozraď pouze zbytky po dělení třemi, pěti a sedmi.</p>
+<div class="question">Dokážu vždy určit tvé číslo bez další otázky?</div>
+<details><summary>Zobrazit řešení</summary><div class="solution">
+<p><strong>Ano.</strong> Čínská zbytková věta říká, že pro po dvojicích nesoudělné dělitele je každá kombinace zbytků jednoznačná modulo jejich součin. Zde je součin \(3\cdot5\cdot7=105\).</p>
+<div class="step"><h4>1. Připravíme tři váhy</h4><p>Číslo 70 má zbytek 1 po dělení 3 a je dělitelné 5 i 7. Číslo 21 má zbytek 1 po dělení 5 a je dělitelné 3 i 7. Číslo 15 má zbytek 1 po dělení 7 a je dělitelné 3 i 5. Proto každá váha ovlivňuje jen jeden zbytek.</p>
+<div class="formula">\[x\equiv70a+21b+15c\pmod{105}.\]</div></div>
+<div class="step"><h4>2. Číselný příklad</h4><p>Žák oznámí zbytky \(a=2,b=3,c=2\). Dosadíme:</p>
+<div class="formula">\[70\cdot2+21\cdot3+15\cdot2=140+63+30=233.\]\[233-2\cdot105=\boxed{23}.\]</div>
+<p>Kontrola: \(23=7\cdot3+2=4\cdot5+3=3\cdot7+2\). Tajné číslo je 23.</p></div>
+<div class="step"><h4>3. Proč je řešení jediné?</h4><p>Kdyby dvě čísla měla stejné tři zbytky, jejich rozdíl by byl dělitelný 3, 5 i 7, tedy 105. Dvě různá čísla od 0 do 104 ale nemohou mít takový rozdíl. Konstrukce pomocí vah zároveň dokazuje existenci pro každou přípustnou trojici zbytků.</p></div>
+<div class="wow">Tři malé zbytky stačí k rozlišení 105 čísel. Není nutné zkoušet všechna čísla.</div>
+<h3>Varianta a školní demonstrace</h3><p>Žáci si vybírají čísla a učitel je odhaluje pomocí tří vah. Potom žáci sami hledají obdobné váhy pro dělitele 2, 3 a 5. Pro dělitele 4 a 6 již samotný součin nezaručuje jednoznačnost: například 1 a 13 mají stejné zbytky.</p>
+<p class="sources">Zdroje: <a href="https://nrich.maths.org/articles/chinese-remainder-theorem">NRICH – The Chinese Remainder Theorem</a>; <a href="https://dlmf.nist.gov/27.15">NIST DLMF – Chinese Remainder Theorem</a>.</p>
+</div></details>
+</article>
